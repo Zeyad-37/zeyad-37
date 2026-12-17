@@ -1,6 +1,6 @@
 ---
 // Variant A: Editorial — serif, generous whitespace, light.
-import { person, links, work, services, process, testimonials, writing, about } from '../data/site';
+import { person, links, work, services, process, testimonials, writing, about, experience } from '../data/site';
 const [lead, ...rest] = work;
 ---
 <div class="ed">
@@ -36,12 +36,14 @@ const [lead, ...rest] = work;
         <img class="img tall" src={lead.image} alt={lead.imageAlt} width="1600" height="2133" loading="lazy" />
         <div class="row"><h3>{lead.title}</h3>{lead.role && <span class="meta">{lead.role}</span>}</div>
         <p>{lead.summary}</p>
+        {lead.highlights && <ul class="hl">{lead.highlights.map((h) => <li>{h}</li>)}</ul>}
       </article>
       {rest.map((w) => (
         <article>
           <img class="img" src={w.image} alt={w.imageAlt} width="1200" height="900" loading="lazy" />
           <h3 class="sm">{w.title}</h3>
           <p>{w.summary}</p>
+          {w.highlights && <ul class="hl">{w.highlights.map((h) => <li>{h}</li>)}</ul>}
         </article>
       ))}
     </div>
@@ -66,6 +68,11 @@ const [lead, ...rest] = work;
     <div class="about">
       <h2>About</h2>
       <p>{about}</p>
+      <ol class="xp">
+        {experience.map((x) => (
+          <li><div class="row"><b>{x.company}</b><span class="meta">{x.years}</span></div><span class="meta">{x.role}</span><p>{x.summary}</p></li>
+        ))}
+      </ol>
       <a href={links.cv} class="text-link small">Full bio &amp; CV</a>
     </div>
     <div class="quotes">
@@ -171,6 +178,12 @@ const [lead, ...rest] = work;
   .two { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
   .about { display:flex; flex-direction:column; gap:24px; align-items:flex-start; }
   .about p { font-size:17px; line-height:1.6; color:var(--body); text-wrap:pretty; }
+  .hl { margin:0; padding-left:18px; font-size:15px; line-height:1.55; color:var(--body); max-width:640px; display:flex; flex-direction:column; gap:4px; }
+  .xp { list-style:none; margin:0; padding:0; width:100%; }
+  .xp li { padding:14px 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
+  .xp .row { display:flex; justify-content:space-between; gap:12px; }
+  .xp b { font-weight:600; font-size:16px; }
+  .about .xp p { font-size:15px; line-height:1.5; margin-top:4px; }
   .quotes { display:flex; flex-direction:column; gap:32px; }
   blockquote { margin:0; display:flex; flex-direction:column; gap:12px; padding-left:24px; border-left:1px solid var(--ink); }
   blockquote p { font-family:var(--serif); font-size:24px; line-height:1.35; font-style:italic; }
