@@ -81,7 +81,7 @@ const q = (s: string) => `"${s}"`;
   <section id="about" class="wrap section rule two">
     <div class="col">
       <h2>05 — about</h2>
-      <div class="ph photo">photo</div>
+      <img class="photo" src="/images/avatar.webp" width="120" height="120" alt="Headshot of Zeyad Gasser" loading="lazy" />
       <p class="about">{about}</p>
     </div>
     <div class="col" id="writing">
@@ -169,7 +169,7 @@ const q = (s: string) => `"${s}"`;
   blockquote { margin:0; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:12px; }
   blockquote p { font-size:16px; line-height:1.55; }
   cite { font-family:var(--mono); font-size:12px; color:var(--muted); font-style:normal; }
-  .photo { width:120px; height:120px; border-radius:8px; font-size:11px; }
+  .photo { display:block; width:120px; height:120px; border-radius:8px; object-fit:cover; }
   .about { font-size:16px; line-height:1.6; color:var(--body); text-wrap:pretty; }
   .posts { display:flex; flex-direction:column; }
   .posts a { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid var(--line); font-size:15px; }

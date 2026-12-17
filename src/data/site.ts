@@ -31,6 +31,8 @@ export type Work = {
   summary: string;
   tags: string[];
   href: string;
+  image: string;
+  imageAlt: string;
 };
 
 export const work: Work[] = [
@@ -42,6 +44,9 @@ export const work: Work[] = [
       'Led the move to a modular, MVI-based architecture across a 40-engineer platform, and started the community initiatives that kept it healthy.',
     tags: ['Kotlin', 'MVI', 'Gradle'],
     href: links.linkedin,
+    image: '/images/work-trainline.webp',
+    imageAlt:
+      'Illustration of modular train carriages linked by arrows along a winding track, representing a modular app architecture.',
   },
   {
     key: 'hopper',
@@ -49,6 +54,9 @@ export const work: Work[] = [
     summary: 'Price-prediction flows and a shared design system at scale.',
     tags: ['Compose', 'Design system'],
     href: links.linkedin,
+    image: '/images/work-hopper.webp',
+    imageAlt:
+      'Illustration of a rising line chart with a paper plane beside a grid of UI components, representing price prediction and a design system.',
   },
   {
     key: 'flux',
@@ -56,6 +64,9 @@ export const work: Work[] = [
     summary: 'Open-source Flow-based MVI pattern and Kotlin Multiplatform experiments.',
     tags: ['Kotlin', 'KMP'],
     href: 'https://github.com/Zeyad-37/Flux',
+    image: '/images/work-flux.webp',
+    imageAlt:
+      'Illustration of a shared hexagonal core connected to a tablet and a desktop screen, representing Kotlin Multiplatform shared code.',
   },
 ];
 
