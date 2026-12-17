@@ -1,0 +1,131 @@
+---
+// /work/<key>/: one case study per Selected work item that has caseStudy data.
+// Shared by both variants. Base picks the theme from the zg_variant cookie, so a
+// visitor who saw Engineering gets the dark theme here too.
+import Base from '../../layouts/Base.astro';
+import { person, work, links } from '../../data/site';
+import type { Work, CaseStudy } from '../../data/site';
+
+export function getStaticPaths() {
+  const studies = work.filter((w) => w.caseStudy);
+  return studies.map((w, i) => ({ params: { key: w.key }, props: { w, next: studies[(i + 1) % studies.length] } }));
+}
+const { w, next } = Astro.props as { w: Work & { caseStudy: CaseStudy }; next: Work };
+const cs = w.caseStudy;
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
+---
+<Base
+  fonts={fonts}
+  themeColor="#f7f4ee"
+  title={`${w.title} · ${person.name}`}
+  description={w.summary}
+  path={`/work/${w.key}/`}
+>
+  <div class="cs">
+    <nav class="wrap nav">
+      <a href="/" class="brand">{person.name}</a>
+      <a href="/#work" class="back">← All work</a>
+    </nav>
+
+    <header class="wrap hero">
+      <p class="eyebrow">{cs.company} · {cs.period} · {cs.where}</p>
+      <h1>{w.title}</h1>
+      <p class="lede">{w.summary}</p>
+    </header>
+
+    <div class="wrap">
+      {w.image ? (
+        <div class="frame"><img src={w.image} alt={w.imageAlt} loading="eager" /></div>
+      ) : (
+        <div class="frame tile"><span>{cs.company}</span></div>
+      )}
+    </div>
+
+    <main class="wrap body">
+      <section>
+        <h2>Context</h2>
+        <p>{cs.context}</p>
+      </section>
+      <section>
+        <h2>My role</h2>
+        <p>{cs.role}</p>
+      </section>
+      <section>
+        <h2>What I did</h2>
+        <ul>{cs.did.map((d) => <li>{d}</li>)}</ul>
+      </section>
+      <section>
+        <h2>Results</h2>
+        <ul class="results">{cs.results.map((r) => <li>{r}</li>)}</ul>
+      </section>
+      <section>
+        <h2>Stack and focus</h2>
+        <div class="tags">{cs.stack.map((t) => <span>{t}</span>)}</div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <div>
+        <p class="eyebrow">Next</p>
+        <a href={next.href} class="next">{next.title} →</a>
+      </div>
+      <div class="cta">
+        <p>Working on something similar?</p>
+        <a href="/#contact" class="btn" data-cta={`case-${w.key}`}>Work with me</a>
+        <a href={links.linkedin} class="small">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .cs { --bg:#f7f4ee; --ink:#1b1a17; --body:#3f3c35; --muted:#6b665b; --line:#d9d4c8; --panel:#efebe2; --accent:#1b1a17; --on-accent:#f7f4ee;
+        --display:'Instrument Serif', serif; --text:Manrope, sans-serif; --label:Manrope, sans-serif; --h1:64px; --h-weight:400;
+        background:var(--bg); color:var(--ink); font-family:var(--text); min-height:100vh; }
+  :global([data-variant='engineering']) .cs { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --line:#21262d; --panel:#161b22; --accent:#3fb950; --on-accent:#0d1117;
+        --display:'IBM Plex Sans', sans-serif; --text:'IBM Plex Sans', sans-serif; --label:'IBM Plex Mono', monospace; --h1:52px; --h-weight:600; }
+  :global(body) { margin:0; }
+  * { box-sizing:border-box; }
+  a { color:inherit; text-decoration:none; }
+  p, h1, h2, ul { margin:0; }
+  .wrap { max-width:960px; margin:0 auto; padding-left:56px; padding-right:56px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding-top:28px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+  .brand { font-family:var(--display); font-size:22px; font-weight:var(--h-weight); }
+  .back { font-family:var(--label); font-size:14px; color:var(--muted); }
+  .back:hover, .small:hover { color:var(--ink); }
+  .hero { padding-top:72px; padding-bottom:40px; display:flex; flex-direction:column; gap:20px; }
+  .eyebrow { font-family:var(--label); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-family:var(--display); font-size:var(--h1); font-weight:var(--h-weight); line-height:1.05; letter-spacing:-.01em; text-wrap:balance; }
+  .lede { font-size:20px; line-height:1.55; color:var(--body); max-width:720px; text-wrap:pretty; }
+  .frame { background:#f4f1ea; border:1px solid var(--line); border-radius:4px; height:460px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .frame img { width:100%; height:100%; object-fit:contain; }
+  .tile { background:var(--panel); }
+  .tile span { font-family:var(--display); font-size:72px; font-weight:var(--h-weight); color:var(--muted); }
+  .body { padding-top:64px; padding-bottom:64px; display:grid; grid-template-columns:200px 1fr; gap:40px 48px; }
+  .body section { display:contents; }
+  h2 { font-family:var(--label); font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:4px; }
+  .body p, .body li { font-size:17px; line-height:1.6; color:var(--body); text-wrap:pretty; }
+  .body ul { padding-left:20px; display:flex; flex-direction:column; gap:10px; }
+  .results { list-style:none; padding-left:0 !important; }
+  .results li { font-family:var(--display); font-size:26px; line-height:1.25; color:var(--ink); font-weight:var(--h-weight); border-top:1px solid var(--line); padding-top:12px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tags span { font-family:var(--label); font-size:13px; border:1px solid var(--line); border-radius:99px; padding:6px 12px; color:var(--body); }
+  .foot { border-top:1px solid var(--line); padding-top:40px; padding-bottom:72px; display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap; align-items:flex-end; }
+  .foot > div:first-child { display:flex; flex-direction:column; gap:8px; }
+  .next { font-family:var(--display); font-size:30px; font-weight:var(--h-weight); }
+  .cta { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .cta p { color:var(--body); }
+  .btn { background:var(--accent); color:var(--on-accent); padding:14px 24px; font-weight:600; font-size:15px; border-radius:4px; }
+  .small { font-size:14px; color:var(--muted); }
+  @media (max-width:760px) {
+    .wrap { padding-left:24px; padding-right:24px; }
+    .hero { padding-top:48px; }
+    h1 { font-size:42px; }
+    .frame { height:300px; }
+    .tile span { font-size:48px; }
+    .body { grid-template-columns:1fr; gap:12px; padding-top:48px; }
+    .body section { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+    .results li { font-size:22px; }
+  }
+</style>
