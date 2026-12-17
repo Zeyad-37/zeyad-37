@@ -164,7 +164,7 @@ export type Service = { title: string; summary: string; price: string };
 // TODO(Zeyad): prices come from the design samples. Confirm before launch.
 export const services: Service[] = [
   { title: 'Fractional / Staff Android lead', summary: 'Senior technical leadership 2–3 days a week.', price: 'from €6,500 / month' },
-  { title: 'Architecture consulting', summary: 'Modularization, MVI and Compose migration roadmaps.', price: 'from €1,200 / day' },
+  { title: 'Architecture consulting', summary: 'Modularization, MVI and Compose migration roadmaps.', price: 'from €999 / day' },
   { title: 'KMP migration', summary: 'Share business logic across Android and iOS, incrementally and safely.', price: 'scoped per project' },
   { title: 'Code & architecture audit', summary: 'A two-week review with a prioritized action plan.', price: '€4,800 fixed' },
   { title: 'Mentoring & coaching', summary: '1:1 for seniors stepping into staff roles.', price: '€180 / session' },
