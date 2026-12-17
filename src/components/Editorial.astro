@@ -34,16 +34,19 @@ const [lead, ...rest] = work;
     <div class="work">
       <article class="lead">
         <img class="img tall" src={lead.image} alt={lead.imageAlt} width="1600" height="2133" loading="lazy" />
-        <div class="row"><h3>{lead.title}</h3>{lead.role && <span class="meta">{lead.role}</span>}</div>
+        <div class="row"><h3><a href={lead.href}>{lead.title}</a></h3>{lead.role && <span class="meta">{lead.role}</span>}</div>
         <p>{lead.summary}</p>
         {lead.highlights && <ul class="hl">{lead.highlights.map((h) => <li>{h}</li>)}</ul>}
+        <a href={lead.href} class="text-link small">Read the case study</a>
       </article>
       {rest.map((w) => (
         <article>
-          <img class="img" src={w.image} alt={w.imageAlt} width="1200" height="900" loading="lazy" />
-          <h3 class="sm">{w.title}</h3>
+          {w.image ? <img class="img" src={w.image} alt={w.imageAlt} width="1200" height="900" loading="lazy" /> : <div class="img tile" aria-hidden="true"><span>{w.caseStudy?.company ?? w.title}</span></div>}
+          <h3 class="sm"><a href={w.href}>{w.title}</a></h3>
+          {w.role && <span class="meta">{w.role}</span>}
           <p>{w.summary}</p>
           {w.highlights && <ul class="hl">{w.highlights.map((h) => <li>{h}</li>)}</ul>}
+          <a href={w.href} class="text-link small">{w.caseStudy ? 'Read the case study' : 'View on GitHub'}</a>
         </article>
       ))}
     </div>
@@ -156,7 +159,11 @@ const [lead, ...rest] = work;
   .section { padding-top:80px; padding-bottom:80px; display:flex; flex-direction:column; gap:40px; }
   .section.flush { padding-top:0; gap:32px; }
   .head { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
-  .work { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .work { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .work h3 a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .work .text-link { align-self:flex-start; margin-top:auto; }
+  .tile { display:flex; align-items:center; justify-content:center; background:#ebe6db; }
+  .tile span { font-family:var(--serif); font-size:44px; color:var(--muted); }
   .work article { display:flex; flex-direction:column; gap:16px; }
   .work .lead { grid-column:1 / -1; }
   .work .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }

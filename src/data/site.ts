@@ -32,8 +32,21 @@ export type Work = {
   highlights?: string[];
   tags: string[];
   href: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  caseStudy?: CaseStudy;
+};
+
+// A case study page at /work/<key>/. Facts come from the master CV.
+export type CaseStudy = {
+  company: string;
+  period: string;
+  where: string;
+  context: string;
+  role: string;
+  did: string[];
+  results: string[];
+  stack: string[];
 };
 
 export const work: Work[] = [
@@ -50,10 +63,61 @@ export const work: Work[] = [
       'Started a postmortem process across the chapter',
     ],
     tags: ['Kotlin', 'MVI', 'SDUI'],
-    href: links.linkedin,
+    href: '/work/trainline/',
+    caseStudy: {
+      company: 'Trainline',
+      period: 'Feb 2023 – Feb 2025',
+      where: 'Barcelona, hybrid',
+      context:
+        "Trainline is Europe's rail and coach ticketing platform. Its Android app is built by 10 squads, 9 product and 1 platform, and in FY25 it had 27 million active customers: people who bought at least once in 12 months.",
+      role:
+        'Principal Android Engineer, leading the Android chapter: the 45 Android engineers working across those 10 squads. I reported to the Director of Engineering.',
+      did: [
+        'Wrote the two-year Android roadmap and led the chapter through it, moving the booking flow to Clean Architecture, MVI and Server-Driven UI.',
+        'Sped up builds for 10+ product teams with Develocity, Gradle build cache tuning and real-time build-health dashboards.',
+        'Introduced a postmortem process across the chapter.',
+        'Mentored engineers in the chapter, one of whom was promoted from Mid to Senior.',
+      ],
+      // TODO(Zeyad): these three are marked "needs a baseline" in the master CV. Confirm before launch.
+      results: [
+        'Crash-free rate up from 91% to 99.9%',
+        'Test coverage up from 48% to 91%',
+        'Builds 5x faster for 10+ product teams',
+      ],
+      stack: ['Kotlin', 'Clean Architecture', 'MVI', 'Server-Driven UI', 'Gradle', 'Develocity'],
+    },
     image: '/images/work-trainline.webp',
     imageAlt:
       'Illustration of modular train carriages linked by arrows along a winding track, representing a modular app architecture.',
+  },
+  {
+    key: 'welltech',
+    title: 'WellTech KMP app',
+    role: 'Staff KMP Engineer · 2025–26',
+    summary:
+      'Took a Kotlin Multiplatform app from prototypes to the App Store and Google Play, and brought AI-assisted engineering into the team.',
+    highlights: ['Everything but the UI shared between Android and iOS', 'Claude Code rolled out with guidelines and CI review bots'],
+    tags: ['KMP', 'Claude Code'],
+    href: '/work/welltech/',
+    caseStudy: {
+      company: 'WellTech',
+      period: 'Apr 2025 – Jun 2026',
+      where: 'Barcelona, remote · freelance',
+      context: 'A Kotlin Multiplatform and Android team of 10, taking a new consumer app from prototype to the public app stores.',
+      role: 'Staff KMP Engineer, as a freelancer.',
+      did: [
+        'Took the app from high-fidelity prototypes to beta testers and then the public App Store and Google Play, shaped by user feedback.',
+        'Shared everything except the UI between Android and iOS with Kotlin Multiplatform.',
+        'Introduced Claude Code to the engineering team, with written guidelines and reference configurations for KMP development.',
+        'Built the agent setup end to end: parallel agents in Git worktrees, permission policies, separate authentication profiles, and GitHub Actions jobs that respond to pull request review comments.',
+      ],
+      results: [
+        'Shipped to the App Store and Google Play',
+        'One shared codebase for Android and iOS, apart from the UI',
+        'AI-assisted workflow adopted by the team',
+      ],
+      stack: ['Kotlin Multiplatform', 'Android', 'iOS', 'Claude Code', 'GitHub Actions'],
+    },
   },
   {
     key: 'hopper',
@@ -63,7 +127,22 @@ export const work: Work[] = [
       'Started the Android team for Hopper Homes, a new product line inside Hopper, from zero: hired and onboarded 9 engineers and set its process and engineering standards.',
     highlights: ['Shipped the MVP in 6 months with design and product', 'Grew to 1,000 daily bookings in its first year'],
     tags: ['Android', '0 → 1', 'Hiring'],
-    href: links.linkedin,
+    href: '/work/hopper/',
+    caseStudy: {
+      company: 'Hopper',
+      period: 'Jan – Dec 2022',
+      where: 'Barcelona, remote',
+      context:
+        'Hopper is a travel booking app. Hopper Homes was a new product line inside it, and it started without an Android team.',
+      role: 'Lead Android Engineer for Hopper Homes, responsible for building the team and shipping the Android app.',
+      did: [
+        'Hired and onboarded 9 engineers to build the Hopper Homes Android team from zero.',
+        "Set up the team's agile process and engineering standards.",
+        'Worked with design and product to define and ship the MVP.',
+      ],
+      results: ['MVP shipped within 6 months', '1,000 daily bookings in the first year', '9 engineers hired and onboarded'],
+      stack: ['Kotlin', 'Android', 'Hiring', 'Team building'],
+    },
     image: '/images/work-hopper.webp',
     imageAlt:
       'Illustration of a rising line chart with a paper plane beside a grid of UI components, representing a new product growing from zero.',

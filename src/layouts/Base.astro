@@ -3,15 +3,22 @@ import { person } from '../data/site';
 import type { Variant } from '../data/site';
 
 interface Props {
-  variant: Variant;
+  // Omit on pages shared by every variant (case studies): the visitor's
+  // zg_variant cookie then picks the theme and the analytics property.
+  variant?: Variant;
   fonts: string;
   themeColor: string;
+  title?: string;
+  description?: string;
+  path?: string;
 }
 
-const { variant, fonts, themeColor } = Astro.props;
-const title = `${person.name} · ${person.title}`;
-const description = `${person.title} in ${person.base}. Android architecture, Kotlin Multiplatform migrations, audits and fractional technical leadership.`;
-const canonical = new URL('/', Astro.site).href;
+const { variant, fonts, themeColor, path = '/' } = Astro.props;
+const title = Astro.props.title ?? `${person.name} · ${person.title}`;
+const description =
+  Astro.props.description ??
+  `${person.title} in ${person.base}. Android architecture, Kotlin Multiplatform migrations, audits and fractional technical leadership.`;
+const canonical = new URL(path, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en" data-variant={variant}>
@@ -30,13 +37,30 @@ const canonical = new URL('/', Astro.site).href;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href={fonts}>
   <!-- Plausible: every pageview and event carries the variant as a custom property. -->
-  <script defer data-domain="zeyadgasser.com" event-variant={variant} src="https://plausible.io/js/script.pageview-props.js"></script>
+  {variant ? (
+    <script defer data-domain="zeyadgasser.com" event-variant={variant} src="https://plausible.io/js/script.pageview-props.js"></script>
+  ) : (
+    <script is:inline>
+      (() => {
+        const v = (document.cookie.match(/(?:^|;\s*)zg_variant=([a-z]+)/) || [])[1];
+        const variant = v === 'engineering' ? 'engineering' : 'editorial';
+        document.documentElement.dataset.variant = variant;
+        const s = document.createElement('script');
+        s.defer = true;
+        s.dataset.domain = 'zeyadgasser.com';
+        s.setAttribute('event-variant', variant);
+        s.src = 'https://plausible.io/js/script.pageview-props.js';
+        document.head.appendChild(s);
+      })();
+    </script>
+  )}
   <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
 </head>
 <body>
   <slot />
-  <script is:inline define:vars={{ variant, email: person.email }}>
-    // Conversion events for the A/B/C test. "CTA" is any call to action click,
+  <script is:inline define:vars={{ email: person.email }}>
+    const variant = document.documentElement.dataset.variant;
+    // Conversion events for the A/B test. "CTA" is any call to action click,
     // "Contact" is a submitted message (the primary metric).
     document.addEventListener('click', (e) => {
       const el = e.target.closest('[data-cta]');

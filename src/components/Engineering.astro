@@ -41,12 +41,14 @@ const q = (s: string) => `"${s}"`;
     <div class="grid3">
       {work.map((w) => (
         <a class="card" href={w.href}>
-          <img class="shot" src={w.image} alt={w.imageAlt} width="1200" height="900" loading="lazy" />
+          {w.image ? <img class="shot" src={w.image} alt={w.imageAlt} width="1200" height="900" loading="lazy" /> : <div class="shot tile" aria-hidden="true"><span>// {(w.caseStudy?.company ?? w.key).toLowerCase()}</span></div>}
           <div class="body">
             <h3>{w.title}</h3>
+            {w.role && <span class="mono muted">{w.role}</span>}
             <p>{w.summary}</p>
             {w.highlights && <ul class="hl">{w.highlights.map((h) => <li>{h}</li>)}</ul>}
             <div class="tags">{w.tags.map((t) => <span>{t}</span>)}</div>
+            <span class="mono green more">{w.caseStudy ? 'case study →' : 'github →'}</span>
           </div>
         </a>
       ))}
@@ -152,7 +154,11 @@ const q = (s: string) => `"${s}"`;
   .section { padding-top:72px; padding-bottom:72px; display:flex; flex-direction:column; gap:32px; }
   h2 { font-size:14px; font-family:var(--mono); color:var(--muted); font-weight:400; }
   .head { display:flex; justify-content:space-between; align-items:baseline; }
-  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid3 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .card .body { flex:1; }
+  .more { margin-top:auto; padding-top:6px; font-size:12px; }
+  .shot.tile { display:flex; align-items:center; justify-content:center; background:var(--panel); border-bottom:1px solid var(--border); }
+  .shot.tile span { font-family:var(--mono); font-size:20px; color:var(--green); }
   .card { background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
   .card:hover { opacity:1; border-color:var(--muted); }
   .card .body { padding:20px; display:flex; flex-direction:column; gap:10px; }
