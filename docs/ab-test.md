@@ -1,12 +1,11 @@
-# Homepage A/B/C test
+# Homepage A/B test
 
-Three designs of the same homepage, from the Claude Design samples:
+Two designs of the same homepage, from the Claude Design samples:
 
 | Variant | Look | Preview |
 |---|---|---|
 | `editorial` (control) | Serif, generous whitespace, light | `/v/editorial/` |
 | `engineering` | Mono details, grid, dark | `/v/engineering/` |
-| `warm` | Soft neutrals, personal, approachable | `/v/warm/` |
 
 Facts (years, companies, prices, quotes, links) live once in `src/data/site.ts`, so the
 variants differ only in design and tone.
@@ -14,11 +13,13 @@ variants differ only in design and tone.
 ## How the split works
 
 `functions/_middleware.js` runs on Cloudflare Pages. A first visit to `/` gets a random
-variant (1/3 each) and a 90-day `zg_variant` cookie, so returning visitors see the same
+variant (50/50) and a 90-day `zg_variant` cookie, so returning visitors see the same
 design. It is a server-side rewrite: the URL stays `/` and nothing flickers.
+A cookie for a variant that is no longer in the test (such as `warm`, dropped on
+2026-12-17) is ignored, and that visitor is reassigned.
 
-- Force a variant for QA: `/?variant=warm`
-- End the test: set the `WINNER` environment variable in Cloudflare Pages (e.g. `warm`).
+- Force a variant for QA: `/?variant=engineering`
+- End the test: set the `WINNER` environment variable in Cloudflare Pages (e.g. `engineering`).
 - Without the middleware (local dev, another host), `/` serves `editorial`.
 
 ## What is measured
@@ -39,8 +40,8 @@ Stop at whichever comes first:
    with 80% power at p < 0.05.
 2. **12 weeks.**
 
-Then compare CTA rates with a chi-square test. If one variant wins at p < 0.05, set it as
-`WINNER`. If not, the designs are too close to tell apart at this traffic: keep `editorial`.
+Then compare the two CTA rates with a two-proportion z-test (or chi-square). If `engineering` wins at p < 0.05, set it as
+`WINNER`. If not, or if `editorial` wins, the designs are too close to tell apart at this traffic: keep `editorial`.
 
 ## Deploying
 

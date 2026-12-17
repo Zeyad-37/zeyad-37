@@ -1,14 +1,17 @@
-// Cloudflare Pages Function: A/B/C split for the homepage.
+// Cloudflare Pages Function: 50/50 A/B split for the homepage.
 //
 // A first visit to "/" is assigned one variant at random and keeps it via a
 // cookie, so a returning visitor always sees the same design. The response is a
 // server-side rewrite, so the URL stays "/" and there is no flicker.
 //
+// A cookie naming a variant that no longer exists (e.g. "warm" from the old
+// three-way test) is ignored, so that visitor is reassigned and re-pinned.
+//
 // QA: "/?variant=engineering" forces a variant and re-pins the cookie.
-// Ending the test: set WINNER (e.g. "warm") in the Pages environment variables;
+// Ending the test: set WINNER (e.g. "engineering") in the Pages environment variables;
 // everyone then gets that variant without a redeploy of the site code.
 
-const VARIANTS = ['editorial', 'engineering', 'warm'];
+const VARIANTS = ['editorial', 'engineering'];
 const COOKIE = 'zg_variant';
 const MAX_AGE = 60 * 60 * 24 * 90;
 

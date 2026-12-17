@@ -112,5 +112,5 @@ export const writing = [
 export const about =
   "I'm an Android engineer who cares as much about how a team works as how the code compiles. Egyptian, based in Barcelona. I write about Kotlin and architecture on Medium and tinker with Kotlin Multiplatform in the open.";
 
-export const variants = ['editorial', 'engineering', 'warm'] as const;
+export const variants = ['editorial', 'engineering'] as const;
 export type Variant = (typeof variants)[number];
