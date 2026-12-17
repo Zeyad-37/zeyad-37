@@ -13,7 +13,7 @@ const firstName = person.name.split(' ')[0];
   </nav>
 
   <header id="top" class="hero wrap">
-    <div class="ph portrait">portrait</div>
+    <img class="img portrait" src="/images/avatar.webp" width="320" height="320" alt={`Headshot of ${person.name}`} fetchpriority="high" />
     <div class="hero-copy">
       <h1>Hi, I'm {firstName}. I help teams build better Android apps — and become better teams while doing it.</h1>
       <p class="lede">{person.title} with {person.years}+ years at {person.companies.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Based in {person.base}, working with teams everywhere.</p>
@@ -29,7 +29,7 @@ const firstName = person.name.split(' ')[0];
     <div class="grid3">
       {work.map((w) => (
         <a class="card" href={w.href}>
-          <div class="ph">app screens — {w.key}</div>
+          <img class="img shot" src={w.image} alt={w.imageAlt} width="1200" height="900" loading="lazy" />
           <h3>{w.title}</h3>
           <p>{w.summary}</p>
         </a>
@@ -120,6 +120,8 @@ const firstName = person.name.split(' ')[0];
 
   .hero { padding-top:72px; padding-bottom:80px; display:grid; grid-template-columns:220px 1fr; gap:56px; align-items:center; }
   .portrait { width:220px; height:220px; border-radius:50%; }
+  .img { display:block; object-fit:cover; }
+  .img.shot { width:100%; height:180px; border-radius:12px; background:#ece3d6; }
   .hero-copy { display:flex; flex-direction:column; gap:24px; }
   h1 { font-size:58px; font-weight:600; line-height:1.08; letter-spacing:-.025em; text-wrap:pretty; }
   .lede { font-size:19px; line-height:1.55; color:var(--body); max-width:640px; }
