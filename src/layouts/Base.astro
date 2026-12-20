@@ -1,5 +1,5 @@
 ---
-import { person } from '../data/site';
+import { person, analytics } from '../data/site';
 import type { Variant } from '../data/site';
 
 interface Props {
@@ -36,41 +36,44 @@ const canonical = new URL(path, Astro.site).href;
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href={fonts}>
-  <!-- Plausible: every pageview and event carries the variant as a custom property. -->
-  {variant ? (
-    <script defer data-domain="zeyadgasser.com" event-variant={variant} src="https://plausible.io/js/script.pageview-props.js"></script>
-  ) : (
+  {!variant && (
     <script is:inline>
+      // Shared pages (case studies) take the theme and analytics tag from the zg_variant cookie.
+      document.documentElement.dataset.variant =
+        (document.cookie.match(/(?:^|;\s*)zg_variant=([a-z]+)/) || [])[1] === 'engineering' ? 'engineering' : 'editorial';
+    </script>
+  )}
+  <!-- Umami (free Cloud plan): every pageview and event is tagged with the variant. -->
+  {analytics.umamiWebsiteId && (
+    <script is:inline define:vars={{ id: analytics.umamiWebsiteId }}>
       (() => {
-        const v = (document.cookie.match(/(?:^|;\s*)zg_variant=([a-z]+)/) || [])[1];
-        const variant = v === 'engineering' ? 'engineering' : 'editorial';
-        document.documentElement.dataset.variant = variant;
         const s = document.createElement('script');
         s.defer = true;
-        s.dataset.domain = 'zeyadgasser.com';
-        s.setAttribute('event-variant', variant);
-        s.src = 'https://plausible.io/js/script.pageview-props.js';
+        s.src = 'https://cloud.umami.is/script.js';
+        s.dataset.websiteId = id;
+        s.dataset.tag = document.documentElement.dataset.variant;
+        s.dataset.domains = 'zeyadgasser.com,www.zeyadgasser.com';
         document.head.appendChild(s);
       })();
     </script>
   )}
-  <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
 </head>
 <body>
   <slot />
   <script is:inline define:vars={{ email: person.email }}>
     const variant = document.documentElement.dataset.variant;
+    const track = (name, data) => window.umami && window.umami.track(name, data);
     // Conversion events for the A/B test. "CTA" is any call to action click,
     // "Contact" is a submitted message (the primary metric).
     document.addEventListener('click', (e) => {
       const el = e.target.closest('[data-cta]');
-      if (el) window.plausible('CTA', { props: { variant, cta: el.dataset.cta } });
+      if (el) track('CTA', { variant, cta: el.dataset.cta });
     });
     for (const form of document.querySelectorAll('form[data-contact]')) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const data = new FormData(form);
-        window.plausible('Contact', { props: { variant } });
+        track('Contact', { variant });
         // TODO(Zeyad): swap mailto for a form backend (Formspree, Cloudflare worker) if you want
         // messages without the visitor's mail app. mailto under-counts real sends.
         const subject = encodeURIComponent(`Hello from ${data.get('name') || 'your website'}`);

@@ -24,13 +24,16 @@ A cookie for a variant that is no longer in the test (such as `warm`, dropped on
 
 ## What is measured
 
-Plausible, with the variant attached to every pageview and event as the `variant` property.
+Umami Cloud (free Hobby plan). Every pageview and event carries the variant as Umami's `tag`
+(`editorial` or `engineering`), and events also send `variant` as a property. The website ID
+lives in `analytics.umamiWebsiteId` in `src/data/site.ts`; empty means tracking is off.
 
 - **Primary metric: CTA rate** = visitors who clicked any call to action (`CTA` event) ÷
   visitors on `/`. Clicks are frequent enough to read in months rather than years.
 - **Secondary: `Contact`** = submitted contact forms. Too rare to decide on alone.
 
-Set up in Plausible: goals `CTA` and `Contact`, and the `variant` and `cta` custom properties.
+In Umami, filter by tag to compare the variants, and use Events (`CTA`, `Contact`) with their
+`cta` property to see which calls to action convert. Nothing needs configuring ahead of time.
 
 ## Stopping rule (agree before launch, don't peek-and-stop)
 
@@ -49,4 +52,4 @@ Then compare the two CTA rates with a two-proportion z-test (or chi-square). If 
    output directory `dist`.
 2. Add the custom domain `zeyadgasser.com` in Pages and move DNS off GitHub Pages
    (the current site is the `gh-pages` branch).
-3. Add the site in Plausible.
+3. Add the site in Umami Cloud and paste its website ID into `src/data/site.ts`.

@@ -15,6 +15,11 @@ export const person = {
   email: 'zeyad.gasser@gmail.com',
 };
 
+// Umami Cloud (free Hobby plan). Leave the id empty to turn tracking off.
+export const analytics = {
+  umamiWebsiteId: '', // TODO(Zeyad): paste the website ID from cloud.umami.is
+};
+
 export const links = {
   linkedin: 'https://www.linkedin.com/in/zeyad-gasser/',
   github: 'https://github.com/Zeyad-37',
