@@ -168,6 +168,16 @@ export type Service = { title: string; summary: string; price: string };
 
 // TODO(Zeyad): prices come from the design samples. Confirm before launch.
 export const services: Service[] = [
+  {
+    title: 'Mobile apps for Android & iOS',
+    summary: 'Your app built end to end, native or Kotlin Multiplatform, with the backend and APIs behind it, through to the App Store and Google Play.',
+    price: 'fixed quote per project',
+  },
+  {
+    title: 'Desktop apps & backends',
+    summary: 'macOS, Windows and Linux apps with Compose Multiplatform, sharing code with your mobile app, plus the backend they run on.',
+    price: 'fixed quote per project',
+  },
   { title: 'Fractional / Staff Android lead', summary: 'Senior technical leadership 2–3 days a week.', price: 'from €6,500 / month' },
   { title: 'Architecture consulting', summary: 'Modularization, MVI and Compose migration roadmaps.', price: 'from €999 / day' },
   { title: 'KMP migration', summary: 'Share business logic across Android and iOS, incrementally and safely.', price: 'scoped per project' },
