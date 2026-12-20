@@ -17,7 +17,7 @@ export const person = {
 
 // Umami Cloud (free Hobby plan). Leave the id empty to turn tracking off.
 export const analytics = {
-  umamiWebsiteId: '', // TODO(Zeyad): paste the website ID from cloud.umami.is
+  umamiWebsiteId: '60580981-9d59-4b02-ab62-44c1292a0f0b',
 };
 
 export const links = {
